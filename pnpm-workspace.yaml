@@ -6,3 +6,8 @@ allowBuilds:
   '@swc/core': true
   # Ships prebuilt native bindings as optional deps; its postinstall is a fallback we do not need.
   'unrs-resolver': false
+# GHSA-qxc2-j82w-r537 (high): @adonisjs/lucid 21 depends on faker 9 for model
+# factories. This app defines no factories and never imports faker; the
+# override moves it to the patched line so `pnpm audit --prod` stays clean.
+overrides:
+  '@faker-js/faker': '^10.5.0'

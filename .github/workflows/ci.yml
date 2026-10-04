@@ -1,0 +1,80 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  checks:
+    name: lint, typecheck, test, build, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      # Same image and host port as docker-compose.yml, so apps/api/.env.test
+      # works unchanged.
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: floorplay
+        ports:
+          - 5545:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # Version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # docker-compose creates this via scripts/db-init; service containers
+      # cannot mount that script, so do it here.
+      - name: Create the test database
+        run: psql -h 127.0.0.1 -p 5545 -U postgres -c 'CREATE DATABASE floorplay_test;'
+        env:
+          PGPASSWORD: postgres
+
+      # test:coverage enforces the per-package thresholds in each vitest.config.ts.
+      - run: pnpm exec turbo run lint typecheck test:coverage build
+
+      # Production dependencies only; dev tooling advisories are reviewed by hand.
+      - run: pnpm audit --prod --audit-level high
+
+  secrets:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # scan every commit, not just the tip
+      # The CLI image rather than gitleaks-action, which needs a paid licence
+      # key on organisation-owned repos. Same command runs locally.
+      # TODO before relying on this: pin the image by digest instead of :latest.
+      - name: gitleaks
+        run: >-
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest
+          git /repo --redact --verbose --exit-code 1

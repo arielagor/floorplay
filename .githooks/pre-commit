@@ -1,0 +1,21 @@
+#!/bin/sh
+# Pre-commit gate. Enabled by `pnpm install` (the root `prepare` script sets
+# core.hooksPath to .githooks).
+#
+# 1. Typecheck every package. Cheap, and a type error anywhere blocks.
+# 2. Run tests only for packages touched since HEAD, plus everything that
+#    depends on them (turbo's `...[HEAD]` filter). A change in
+#    packages/domain therefore also runs the api and web suites.
+#
+# The api suite needs Postgres on :5545. If it is down the test run fails
+# with "Is Postgres up? Run `pnpm db:up`".
+#
+# Bypass only in an emergency: git commit --no-verify. Say why in the
+# commit message; REVIEW-CHECKLIST.md asks reviewers to look for it.
+set -e
+
+echo "pre-commit: turbo typecheck (all packages)"
+pnpm exec turbo run typecheck --output-logs=errors-only
+
+echo "pre-commit: turbo test (packages affected since HEAD)"
+pnpm exec turbo run test --filter='...[HEAD]' --output-logs=errors-only
