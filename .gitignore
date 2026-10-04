@@ -1,0 +1,16 @@
+node_modules/
+.turbo/
+dist/
+build/
+coverage/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+.env.test.local
+!.env.example
+!apps/api/.env.test
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store

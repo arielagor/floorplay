@@ -1,0 +1,25 @@
+{
+  "name": "floorplay",
+  "private": true,
+  "description": "Self-made work sample: operator floor-rule playbooks for a synthetic CTV ad server (pnpm + Turborepo, Next.js, AdonisJS 6, Postgres).",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose stop postgres",
+    "db:migrate": "pnpm --filter @floorplay/api migrate",
+    "dev": "turbo run dev",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.7",
+    "typescript": "~5.8.3"
+  }
+}
