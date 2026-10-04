@@ -44,4 +44,4 @@ The api tests need Postgres up. They migrate `floorplay_test` from zero on every
 - Never weaken a coverage threshold, a lint rule or a guardrail to get green. Fix the cause or ask.
 - Never add a dependency without saying why in the commit message, and run `pnpm audit --prod` after.
 - Never edit an applied migration. Add a new one.
-- Never touch other Postgres containers on the machine; this repo's is `swivel-ts-pg` on 5545.
+- Never touch other Postgres containers on the machine; this repo's is `floorplay-pg` on 5545.

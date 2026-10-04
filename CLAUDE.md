@@ -6,7 +6,7 @@ The rules in AGENTS.md apply in full. These are additions for Claude Code sessio
 
 ## Before you start
 
-- Run `docker ps --filter name=swivel-ts-pg` and `pnpm db:up` if it is not running. Do not start, stop or reset any other container.
+- Run `docker ps --filter name=floorplay-pg` and `pnpm db:up` if it is not running. Do not start, stop or reset any other container.
 - Check `git status`. Do not build on top of someone else's uncommitted work without saying so.
 
 ## Plan, then change

@@ -3,8 +3,8 @@ import { isScope, isValidPublisherId, type Scope } from '@floorplay/domain'
 
 /**
  * A grant is what one bearer token may do: which scopes, for which
- * publishers. This is a stub for an identity provider (Auth0 in Swivel's
- * stack): the shape a verified JWT's claims would be mapped into.
+ * publishers. This is a stub for an identity provider (Auth0 or similar in a
+ * production stack): the shape a verified JWT's claims would be mapped into.
  */
 export interface TokenGrant {
   name: string

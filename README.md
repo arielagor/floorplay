@@ -59,7 +59,7 @@ Needs Node 22+, pnpm 12, Docker.
 
 ```sh
 pnpm install                     # also points git at .githooks
-pnpm db:up                       # Postgres 16 on localhost:5545 (container swivel-ts-pg)
+pnpm db:up                       # Postgres 16 on localhost:5545 (container floorplay-pg)
 cp apps/api/.env.example apps/api/.env
 pnpm --filter @floorplay/api exec node ace generate:key
 pnpm db:migrate

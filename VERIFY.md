@@ -5,13 +5,13 @@ Every number in README.md comes from the commands below, run on 2026-10-04 on Wi
 ## Environment
 
 ```
-$ node -v; pnpm -v; docker exec swivel-ts-pg postgres --version
+$ node -v; pnpm -v; docker exec floorplay-pg postgres --version
 v22.20.0
 12.9.1
 postgres (PostgreSQL) 16.15 (Debian 16.15-1.pgdg13+2)
 ```
 
-Postgres ran in `swivel-ts-pg` on localhost:5545 (`pnpm db:up`). No other container was started, stopped or modified.
+Postgres ran in `floorplay-pg` on localhost:5545 (`pnpm db:up`). No other container was started, stopped or modified.
 
 ## 1. Install
 
