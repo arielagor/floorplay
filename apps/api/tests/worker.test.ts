@@ -251,6 +251,27 @@ describe('ApplyWorker', () => {
   })
 })
 
+describe('ApplyWorker poll loop', () => {
+  it('reports a failed poll instead of swallowing it, and keeps polling', async () => {
+    const worker = new workerMod.ApplyWorker()
+    let calls = 0
+    worker.drain = async () => {
+      calls++
+      throw new Error('connection refused')
+    }
+    const errors: unknown[] = []
+    worker.start(5, (error) => errors.push(error))
+    worker.start(5, () => {}) // second start is a no-op, not a second loop
+    try {
+      await expect.poll(() => errors.length, { timeout: 2_000 }).toBeGreaterThanOrEqual(2)
+    } finally {
+      worker.stop()
+    }
+    expect(calls).toBeGreaterThanOrEqual(2)
+    expect((errors[0] as Error).message).toBe('connection refused')
+  })
+})
+
 describe('InMemoryEventBus', () => {
   it('isolates a failing consumer group from the producer and other groups', async () => {
     const bus = new busMod.InMemoryEventBus()

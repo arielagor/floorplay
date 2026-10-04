@@ -115,13 +115,18 @@ export class ApplyWorker {
     return id ? ApplyJob.findOrFail(id) : null
   }
 
-  start(pollMs: number) {
+  /**
+   * Polls the queue. A failed poll (database down, say) is reported through
+   * `onError` and retried on the next tick; it never stops the loop and is
+   * never silently dropped.
+   */
+  start(pollMs: number, onError: (error: unknown) => void) {
     if (this.#timer) return
     this.#timer = setInterval(() => {
       if (this.#running) return
       this.#running = true
       this.drain()
-        .catch(() => {})
+        .catch(onError)
         .finally(() => {
           this.#running = false
         })

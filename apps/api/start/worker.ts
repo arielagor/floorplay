@@ -7,7 +7,7 @@ if (env.get('WORKER_ENABLED')) {
   const worker = new ApplyWorker()
   const pollMs = env.get('WORKER_POLL_MS') ?? 1000
   app.ready(() => {
-    worker.start(pollMs)
+    worker.start(pollMs, (error) => logger.error({ err: error }, 'apply worker poll failed'))
     logger.info({ pollMs }, 'apply worker started')
   })
   app.terminating(() => worker.stop())
