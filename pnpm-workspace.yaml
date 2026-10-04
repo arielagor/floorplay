@@ -1,5 +1,8 @@
 packages:
   - apps/*
   - packages/*
+# pnpm 12 runs no dependency install scripts unless listed here.
 allowBuilds:
   '@swc/core': true
+  # Ships prebuilt native bindings as optional deps; its postinstall is a fallback we do not need.
+  'unrs-resolver': false
