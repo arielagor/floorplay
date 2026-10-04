@@ -89,7 +89,7 @@ Stop and restart the database: `pnpm db:down` / `pnpm db:up`. Data persists in t
 - No Kafka, GCP deploy, metrics or tracing.
 - One worker loop in the API process. Several would be safe (`SKIP LOCKED` is tested with two), but there is no separate worker deployment.
 - The UI was checked against an accessibility checklist by hand and with Testing Library role queries, not with an automated audit tool or a screen reader.
-- The CI workflow has not run on GitHub; there is no remote. Its steps were run locally, except gitleaks (see VERIFY.md).
+- `pnpm audit --prod` reports one moderate advisory, GHSA-6qvv-pj99-48qm (open redirect in `response.redirect().back()`). The vulnerable code is in `@adonisjs/http-server`, which is installed at the patched 7.8.1; the advisory also flags `@adonisjs/core` below 7.3.1, so it stays listed until a major upgrade to AdonisJS 7. The API never calls `redirect()`. CI fails on high severity, so this one is left visible rather than ignored.
 
 ## Guardrails for agents working in this repo
 

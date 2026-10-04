@@ -149,10 +149,11 @@ The API ran with `node ace serve` (worker on, mock fault rate 0.25) and the web 
 
 Not verified live: the 375 px layout (the automation window could not be resized and the tab was throttled as hidden; checked from CSS: wide tables scroll in their own region, form grid collapses to one column under 600 px), and retries (the five live calls drew no faults; retries are covered by `tests/worker.test.ts`).
 
-## 8. What CI adds that was not run here
+## 8. CI on GitHub
 
-- The workflow itself has not run on GitHub (no remote).
-- gitleaks (section 5).
+The workflow ran on GitHub Actions on 2026-10-04 and passed: run 37188446612 for commit `fdde32f`, including the Postgres-backed api tests, `pnpm audit --prod` and gitleaks (the step section 5 could not run locally). Before publishing, gitleaks was also run locally in Docker: no leaks in the 4 commits of history; the 7 working-tree hits were all in gitignored files (`apps/api/.env`, `apps/web/.next/`).
+
+`pnpm audit --prod` passes at the high-severity threshold and reports one moderate advisory, GHSA-6qvv-pj99-48qm. See README.md, "Not done, on purpose".
 
 ## Database lifecycle
 
