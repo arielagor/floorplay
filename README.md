@@ -94,3 +94,7 @@ Stop and restart the database: `pnpm db:down` / `pnpm db:up`. Data persists in t
 ## Guardrails for agents working in this repo
 
 [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) set the working rules, [REVIEW-CHECKLIST.md](REVIEW-CHECKLIST.md) is what a reviewer checks, and the pre-commit hook enforces the typecheck and affected tests. Decisions are in [docs/decisions/](docs/decisions/).
+
+## License
+
+Copyright (c) 2026 Ariel Agor. Shown as a work sample. All rights reserved: no licence is granted to copy, modify or redistribute this code.
