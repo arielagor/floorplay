@@ -91,6 +91,8 @@ Accepted, with reasons:
 
 Fixed: **@faker-js/faker (high, GHSA-qxc2-j82w-r537)** via a pnpm override, see BUILD-LOG #14.
 
+**2026-12 re-audit.** Advisories published after October broke the gate: two critical and one high in `next` 16.0.0-16.4.0, plus seven `next` moderates fixed in 16.4.5. Fixed by bumping `next` and `eslint-config-next` 16.3.8 -> 16.5.3, and by same-major overrides for transitive moderates in `qs` (^6.16.1) and `semver` (^7.8.6, ^6.3.2). `pnpm audit --prod --audit-level high` exits 0 again. Three moderates remain, all `@adonisjs/http-server` 7.x (two open-redirect advisories and one ReDoS). They are fixed only in AdonisJS 7, accepted for the reason above.
+
 ## 5. Secrets
 
 **gitleaks: not run locally.** It is not installed on this machine, and pulling its container image is a download I did not have approval to make in this session. The CI job runs it over full history (`docker run ghcr.io/gitleaks/gitleaks:latest git /repo`). To run it locally:
